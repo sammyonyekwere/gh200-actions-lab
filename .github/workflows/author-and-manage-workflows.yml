@@ -1,0 +1,22 @@
+name: manual and external execution
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        options: [dev, staging]
+        default: dev
+        required: true
+      dry_run:
+        type: boolean
+        default: true
+      replicas: 
+        type: number
+        default: 1
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    if: ${{inputs.dry_run}}
+    steps:
+      - run: echo "Dry run selected"
