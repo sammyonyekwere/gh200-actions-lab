@@ -40,4 +40,4 @@ jobs:
           echo "inputs.dry-run is boolean: ${{ inputs.dry-run ==true }}"
           echo "github.event.inputs.dry-run is text: ${{ github.event.inputs.dry-run == 'true' }}"
 
-  
+   
