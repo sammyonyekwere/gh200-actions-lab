@@ -2,7 +2,9 @@ name: First worklflow
 
 on: push
 
-permissions: {}
+permissions: {
+  contents: read
+}
 
 jobs:
   hello:
@@ -10,4 +12,12 @@ jobs:
     steps:
       - name: Say hello
         run: echo "Hello welcome to Github Actions"
+
+      - name: access repo
+        uses: actions/checkout@v6
+
+      - name: list repo
+        run: ls -la
+
+      
       
