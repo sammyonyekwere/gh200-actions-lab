@@ -1,0 +1,13 @@
+name: First worklflow
+
+on: push
+
+permissions: {}
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello welcome to Github Actions"
+      
