@@ -11,6 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: say hello
-        run: echo "Hello ${{github.ref}}"
+        run: echo "Hello ${{github.sha}}"
       - uses: actions/checkout@v7
       - run: ls -la
