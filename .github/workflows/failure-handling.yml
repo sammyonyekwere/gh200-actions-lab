@@ -1,0 +1,21 @@
+name: Failure Handling
+on: workflow_dispatch
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - id: probe
+        continue-on-error: true
+        run: exit 1
+      - if: steps.probe.outcome == 'failure'
+        run: echo "Probe failure was tolerated"
+      - run: echo "Ordinary next step"
+  report:
+    needs: test
+    if: ${{!cancelled()}}
+    runs-on: ubuntu-latest
+    steps:
+      - env: 
+          RESULT: needs.test.result
+        run: printf '%s\n' "$RESULT"
