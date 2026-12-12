@@ -1,19 +1,30 @@
-name: Output example
+name: Redis host test
 on: workflow_dispatch
 permissions: {}
 jobs:
-  build:
-    runs-on: ubuntu-22.04
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379/tcp
+        options: >
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
     steps:
-      - id: make
-        run: echo "version=1.2.3" >> "$GITHUB_OUTPUT"
-    outputs:
-      version: ${{steps.make.outputs.version}}
-  report:
-    needs: build
-    runs-on: ubuntu-22.04
-    steps:
-      - env:
-          VERSION: ${{needs.build.outputs.version}}
-        run: printf '%s\n' "$VERSION"
-      
+      - name: Probe Redis from the runner
+        env:
+          PORT: ${{ job.services.redis.ports[6379] }}
+        run: |
+          python3 - <<'PYTHON'
+          import os, socket
+          with socket.create_connection(
+              ('127.0.0.1', int(os.environ['PORT'])), 5
+          ) as s:
+              s.sendall(b'PING\r\n')
+              assert s.makefile('rb').readline() == b'+PONG\r\n'
+          print('Re
