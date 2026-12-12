@@ -1,0 +1,19 @@
+name: Output example
+on: workflow_dispatch
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - id: make
+        run: echo "version=1.2.3" >> "$GITHUB_OUTPUT"
+    outputs:
+      version: ${{steps.make.outputs.version}}
+  report:
+    needs: build
+    runs-on: ubuntu-22.04
+    steps:
+      - env:
+          VERSION: ${{needs.build.outputs.version}}
+        run: printf '%s\n' "$VERSION"
+      
