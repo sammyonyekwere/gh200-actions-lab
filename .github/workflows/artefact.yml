@@ -10,7 +10,7 @@ jobs:
           printf 'Training build\n' > dist/report.txt
       - name: Upload report
         id: Upload
-        uses: actions/upload-artefact@v7
+        uses: actions/upload-artifact@v7
         with:
           name: build-report
           path: dist/report.txt
