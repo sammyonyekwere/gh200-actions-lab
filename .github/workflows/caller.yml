@@ -33,5 +33,5 @@ jobs:
             exit 1;;
           esac
       - name: Print Simulation
-        if: ${{inputs.target==true}}
+        if: ${{inputs.dry_run==true}}
         run: echo "this is the print Simulation"
