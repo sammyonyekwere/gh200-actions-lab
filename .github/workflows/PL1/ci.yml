@@ -11,7 +11,8 @@ on:
   #   paths:
   #     - 'src/**'
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 jobs: 
   verify:
     runs-on: ubuntu-latest
