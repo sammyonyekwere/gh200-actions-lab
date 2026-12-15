@@ -1,0 +1,26 @@
+name: Reusable Check
+on: 
+  workflow_call: 
+    inputs:
+      target:
+        type: string
+      dry_run:
+        type: boolean
+        default: true
+    secrets:
+      report_key:
+        required: true
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      TARGET: ${{inputs.target}}
+      REPORT_KEY: ${{secrets.report_key}}
+    steps:
+      - run: |
+          echo "$TARGET"
+          test -f "$REPORT_KEY"
+      - if: ${{inputs.dry_run==true}}
+        run: |
+          echo "Dry run enabled"
