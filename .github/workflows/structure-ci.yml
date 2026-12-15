@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{steps.version.outputs.version}}
-    env:
+    env: &build-env
       STAGING: staging
     steps:
       - uses: actions/checkout@v6
@@ -40,6 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       app_version: ${{steps.version.outputs.app_version}}
+    env: *build-env
     steps:
       - id: version
         run: |
@@ -51,6 +52,13 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     needs: build
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        python: [3.12, 3.13]
+        experimental: [false]
+    continue-on-error: ${{matrix.experimental}}
     steps: 
       - env:
           VERSION: ${{needs.build.outputs.version}}
@@ -58,6 +66,11 @@ jobs:
           case "$VERSION" in (1.2.3) echo "Version matches";;
             (*) echo "version does not match";;
           esac
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{matrix.python}}
+      - run: python --version
+
   report:
     needs: [unit, lint]
     runs-on: ubuntu-latest
