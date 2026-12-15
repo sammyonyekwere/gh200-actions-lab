@@ -58,5 +58,14 @@ jobs:
           case "$VERSION" in (1.2.3) echo "Version matches";;
             (*) echo "version does not match";;
           esac
-  
-      
+  report:
+    needs: [unit, lint]
+    runs-on: ubuntu-latest
+    if: ${{!cancelled()}}
+    env:
+      UNIT_RESULT: ${{needs.unit.result}}
+      LINT_RESULT: ${{needs.lint.result}}
+    steps:
+      - run: |
+          echo "UNIT_RESULT=$UNIT_RESULT"
+          echo "LINT_RESULT=$LINT_RESULT"
