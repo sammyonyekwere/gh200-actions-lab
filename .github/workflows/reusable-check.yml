@@ -20,7 +20,7 @@ jobs:
     steps:
       - run: |
           echo "$TARGET"
-          test -f "$REPORT_KEY"
+          test -n "$REPORT_KEY"
       - if: ${{inputs.dry_run}}
         run: |
           echo "Dry run enabled"
