@@ -1,0 +1,24 @@
+name: CI
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs: 
+  verify:
+    runs_on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        persist-credentials: false
+      - run: |
+          test -f src/index.txt
+          echo "file exists"
