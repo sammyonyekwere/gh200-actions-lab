@@ -1,0 +1,20 @@
+name: Cache Node dependencies
+on: workflow_dispatch
+permissions: 
+  contents: read
+jobs:
+  cache-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6
+        id: deps
+        with:
+          key: ${{runner.os}}-npm-${{hashFiles('package-lock.json')}}
+          path: ~/.npm
+          restore-keys: | 
+            ${{runner.os}}-npm-
+      - run: npm ci
