@@ -53,7 +53,7 @@ jobs:
           TARGET: ${{matrix.target}}
         run: |
           mkdir -p dist
-          printf 'version=%s\ntarget%s\n' "$VERSION" "$TARGET" > dist/report.txt
+          printf 'version=%s\ntarget=%s\n' "$VERSION" "$TARGET" > dist/report.txt
       - uses: actions/upload-artifact@v7
         with:
           name: report-${{matrix.target}}
