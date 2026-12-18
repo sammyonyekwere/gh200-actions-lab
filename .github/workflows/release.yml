@@ -28,9 +28,8 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           pattern: report-*
-          name: build-report
           path: received
-          marge-multiple: false
+          merge-multiple: false
       - id: check
         env:
           VERSION: ${{needs.build.outputs.version}}
