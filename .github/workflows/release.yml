@@ -35,6 +35,7 @@ jobs:
         env:
           VERSION: ${{needs.build.outputs.version}}
         run: | 
+          ls -R received
           for target in dev qa; do
             grep -Fx "version=$VERSION" "received/report-$target/report.txt"
             grep -Fx "target=$target" "received/report-$target/report.txt"
