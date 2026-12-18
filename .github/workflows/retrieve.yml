@@ -1,0 +1,22 @@
+name: Retrieve report
+on: 
+  workflow_dispatch: 
+    inputs:
+      source_run:
+        description: Source run id
+        type: string
+        required: true
+permissions: 
+  actions: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: build-report
+          github-token: ${{github.token}}
+          run-id: ${{inputs.source_run}}
+          path: received
+      - run: cat received/report.txt
