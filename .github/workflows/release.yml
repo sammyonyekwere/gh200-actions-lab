@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      version: ${{steps.mets.outputs.version}}
+      version: ${{steps.meta.outputs.version}}
     steps:
       - id: meta
         run: echo "version=1.4.0" >> "$GITHUB_OUTPUT"
@@ -21,15 +21,42 @@ jobs:
           retention-days: 7
           if-no-files-found: error
   inspect:
-    needs: build
+    needs: [build, reports]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/download-artifact@8
         with:
+          pattern: report-*
           name: build-report
           path: received
+          marge-multiple: false
       - id: check
         env:
           VERSION: ${{needs.build.outputs.version}}
-        run: grep -Fx "version=$VERSION" received/report.txt
+        run: | 
+          for target in dev qa; do
+            grep -Fx "version=$VERSION" "received/report-$target/report.txt"
+            grep -Fx "target=$target" "received/report-$target/report.txt"
+          done
+  
+  reports:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        target: [dev, qa]
+    steps:
+      - env:
+          VERSION: ${{needs.build.outputs.version}}
+          TARGET: ${{matrix.target}}
+        run: |
+          mkdir -p dist
+          printf 'version=%s\ntarget%s\n' "$VERSION" "$TARGET" > dist/report.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report-${{matrix.target}}
+          path: dist/report.txt
+          retention-days: 7
+          if-no-files-fount: error
