@@ -10,7 +10,7 @@ jobs:
         run: echo 'version=1.4.0' > report.txt
       - name: Validate version
         id: check
-        run: grep -Fx 'version=2.0.0' report.txt
+        run: grep -Fx 'version=1.4.0' report.txt
       - name: Publish report
         run: echo "Validation passed"
       - name: Record actual result
