@@ -15,8 +15,8 @@ jobs:
       - name: Record run identity
         run: |
           printf 'Event: %s\n' "$GITHUB_EVENT_NAME"
-          printf 'Ref: %s\n' "$GITHUB_REF
-          printf 'SHA: %s\n' "$GITHUB_SHA""
+          printf 'Ref: %s\n' "$GITHUB_REF"
+          printf 'SHA: %s\n' "$GITHUB_SHA"
           printf 'Run: %s / attempt %s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           printf 'Original actor: %s\n' "$GITHUB_ACTOR"
           printf 'Triggering actor: %s\n' "$GITHUB_TRIGGERING ACTOR"
