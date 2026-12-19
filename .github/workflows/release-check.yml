@@ -18,3 +18,20 @@ jobs:
         env:
           RESULT: ${{steps.check.outcome}}
         run: printf 'validation %s\n' "$RESULT"
+  publish:
+    needs: inspect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "Ready to publish"
+  report:
+    needs: inspect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: ${{!cancelled()}}
+    steps:
+      - env:
+          RESULT: ${{needs.inspect.result}}
+        run: |
+          printf 'Inspect job: %s\n' "$RESULT"
