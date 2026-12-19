@@ -39,6 +39,17 @@ jobs:
             grep -Fx "version=$VERSION" "received/report-$target/report.txt"
             grep -Fx "target=$target" "received/report-$target/report.txt"
           done
+      - name: Publish verification
+        if: ${{ !cancelled() }}
+        env:
+          RESULT: ${{ steps.check.outcome }}
+        run: |
+          {
+            echo '## Release verification'
+            echo '| Check | Result |'
+            echo '| --- | --- |'
+            printf '| Report | %s |\n' "$RESULT"
+          } >> "$GITHUB_STEP_SUMMARY"
   
   reports:
     needs: build
