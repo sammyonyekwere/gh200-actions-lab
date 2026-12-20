@@ -1,0 +1,32 @@
+name: Release access
+on:  
+  workflow_dispatch: 
+    inputs:
+      simulate_failure:
+        description: Simulate a report mismatch
+        type: boolean
+        default: false
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SIMULATE_FAILURE: ${{inputs.simulate_failure}}
+    steps:
+      - run: |
+          mkdir -p dist
+          version=1.4.0
+          if["$SIMULATE_FAILURE" = true]; then
+            version=0.0.0
+          fi
+          printf 'version=%s\n' "$version" > dist/report.txt
+          cat dist/report.txt
+      - name: Upload report
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/report.txt
+          name: access-report
+          retention-days: 7
+          if-no-files-found: error
+      - name: Verify release version
+        run: grep -Fx 'version=1.4.0' dist/report.txt

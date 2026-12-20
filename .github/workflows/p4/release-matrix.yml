@@ -1,0 +1,19 @@
+name: Release matrix
+on: workflow_dispatch
+permissions: {}
+jobs:
+  test:
+    name: Test ${{matrix.target}}, ${{matrix.check}}
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        target: [dev, qa]
+        check: [smoke, report]
+        exclude:
+          - target: qa
+            check: report
+        include:
+          - target: staging
+          - check: smoke

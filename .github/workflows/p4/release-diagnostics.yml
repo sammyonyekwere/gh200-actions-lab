@@ -1,0 +1,20 @@
+name: Release Diagnostics
+on: 
+  workflow_dispatch: 
+  push: 
+    paths: 'diagnostics/**'
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Details
+        run: |
+          printf 'Event Name: %s\n' "$GITHUB_EVENT_NAME"
+          printf 'Ref: %s\n' "$GITHUB_REF"
+          printf 'SHA: %s\n' "$GITHUB_SHA"
+          printf 'Run ID: %s\n' "$GITHUB_RUN_ID"
+          printf 'Run attempt: %s\n' "$GITHUB_RUN_ATTEMPT"
+      - if: ${{github.event_name == 'workflow_dispatch'}}
+        run: |
+          printf 'The event is %s\n' "$GITHUB_EVENT_NAME"
+

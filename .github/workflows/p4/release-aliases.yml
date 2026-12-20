@@ -1,0 +1,18 @@
+name: Release aliases
+on: 
+  workflow_dispatch: 
+jobs:
+  build:
+    runs-on: &ubuntu ubuntu-latest
+    env: &release
+      VERSION: '1.4.0'
+      TARGET: dev
+    steps:
+      - run: printf 'Version - %s\n Target - %s\n' "$VERSION" "$TARGET"
+  inspect:
+    runs-on: *ubuntu
+    env: *release
+    steps:
+      - run: printf 'Version - %s\n Target - %s\n' "$VERSION" "$TARGET"
+    
+
