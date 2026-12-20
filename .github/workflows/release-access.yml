@@ -16,7 +16,7 @@ jobs:
       - run: |
           mkdir -p dist
           version=1.4.0
-          if["$SIMULATE_FAILURE" = true]; then
+          if ["$SIMULATE_FAILURE" = true]; then
             version=0.0.0
           fi
           printf 'version=%s\n' "$version" > dist/report.txt
