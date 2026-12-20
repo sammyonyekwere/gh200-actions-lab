@@ -1,0 +1,24 @@
+name: Retrieve access report
+on:
+  workflow_dispatch: 
+    inputs:
+      source_run:
+        description: Source run ID
+        type: string
+        required: true
+permissions: 
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download report
+        uses: actions/download-artifact@v8
+        with:
+          name: access-report
+          run-id: ${{inputs.source_run}}
+          github-token: ${{github.token}}
+          path: received
+      - name: Verify report
+        run: grep -Fx 'version=1.4.0' received/report.txt
